@@ -2523,6 +2523,7 @@ class Flow(MetaflowObject):
         """
         for run in self:
             return run
+        return None
 
     @property
     def latest_successful_run(self) -> Optional[Run]:
@@ -2537,6 +2538,7 @@ class Flow(MetaflowObject):
         for run in self:
             if run.successful:
                 return run
+        return None
 
     def runs(self, *tags: str) -> Iterator[Run]:
         """
